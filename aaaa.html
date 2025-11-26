@@ -1,0 +1,405 @@
+<div id="glowscript" class="glowscript">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link type="text/css" href="https://www.glowscript.org/css/redmond/2.1/jquery-ui.custom.css" rel="stylesheet" />
+<link type="text/css" href="https://www.glowscript.org/css/ide.css" rel="stylesheet" />
+<script type="text/javascript" src="https://www.glowscript.org/lib/jquery/2.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://www.glowscript.org/lib/jquery/2.1/jquery-ui.custom.min.js"></script>
+<script type="text/javascript" src="https://www.glowscript.org/package/glow.3.2.min.js"></script>
+<script type="text/javascript" src="https://www.glowscript.org/package/RSrun.3.2.min.js"></script>
+<script type="text/javascript"><!--//--><![CDATA[//><!--
+
+// START JAVASCRIPT
+;(function() {;
+var ρσ_modules = {};
+ρσ_modules.pythonize = {};
+
+(function(){
+    function strings() {
+        var string_funcs, exclude, name;
+        string_funcs = set("capitalize strip lstrip rstrip islower isupper isspace lower upper swapcase center count endswith startswith find rfind index rindex format join ljust rjust partition rpartition replace split rsplit splitlines zfill".split(" "));
+        if (!arguments.length) {
+            exclude = (function(){
+                var s = ρσ_set();
+                s.jsset.add("split");
+                s.jsset.add("replace");
+                return s;
+            })();
+        } else if (arguments[0]) {
+            exclude = Array.prototype.slice.call(arguments);
+        } else {
+            exclude = null;
+        }
+        if (exclude) {
+            string_funcs = string_funcs.difference(set(exclude));
+        }
+        var ρσ_Iter0 = string_funcs;
+        ρσ_Iter0 = ((typeof ρσ_Iter0[Symbol.iterator] === "function") ? (ρσ_Iter0 instanceof Map ? ρσ_Iter0.keys() : ρσ_Iter0) : Object.keys(ρσ_Iter0));
+        for (var ρσ_Index0 of ρσ_Iter0) {
+            name = ρσ_Index0;
+            (ρσ_expr_temp = String.prototype)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name] = (ρσ_expr_temp = ρσ_str.prototype)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name];
+        }
+    };
+    if (!strings.__module__) Object.defineProperties(strings, {
+        __module__ : {value: "pythonize"}
+    });
+
+    ρσ_modules.pythonize.strings = strings;
+})();
+async function __main__() {
+"use strict";
+    var display = canvas;
+    var scene = canvas();
+
+    function round(num, n=0) {return Number(num.toFixed(n))}
+
+    var version, print, arange, __name__, type, ρσ_ls, g2, theta0, omega0, L, r, sim_time, dt, density, m, ρσ_unpack, times, angles, N, tmeas, Ameas, aT, bT, seT, T, uT, lnA, i, m_lnA, b_lnA, se_m, tau, u_tau, Q, p_T, p_tau, p_Q, uQ, T_r, uT_r, tau_r, utau_r, Q_r, uQ_r, g_best, tt;
+    version = ρσ_list_decorate([ "3.2", "glowscript" ]);
+    Array.prototype['+'] = function(r) {return this.concat(r)}
+    Array.prototype['*'] = function(r) {return __array_times_number(this, r)}
+    window.__GSlang = "vpython";
+    print = GSprint;
+    arange = range;
+    __name__ = "__main__";
+    type = pytype;
+    var strings = ρσ_modules.pythonize.strings;
+
+    strings();
+    "4";
+    g2 = ρσ_interpolate_kwargs.call(this, gcurve, [ρσ_desugar_kwargs({color: color.red})]);
+    "7";
+    async function accel(theta, omega, L, r, m) {
+        var ρσ_ls, g, eta, rho, A, gravity, RE, C_d, drag, Dhinge, string;
+        "8";
+        g = 9.8;
+        "9";
+        eta = 18e-6;
+        "10";
+        rho = 1.2;
+        "11";
+        A = pi["*"](Math.pow(r, 2));
+        "13";
+        gravity = 1["-u"]()["*"](m)["*"](g)["*"](L)["*"](sin(theta));
+        "14";
+        RE = rho["*"](r)["*"](L)["*"](abs(omega)["+"](1e-5))["/"](eta);
+        "15";
+        C_d = .4["+"](6["/"](1["+"](sqrt(RE))))["+"](24["/"](RE));
+        "16";
+        drag = 1["-u"]()["*"](.5)["*"](C_d)["*"](rho)["*"](A)["*"](Math.pow(L, 2))["*"](abs(omega))["*"](omega);
+        "18";
+        Dhinge = .001;
+        "19";
+        string = 1["-u"]()["*"](.44)["*"](Math.pow(L, 3))["*"](Dhinge)["*"](omega)["/"](3);
+        "21";
+        return gravity["+"](drag)["+"](string)["/"](m["*"](Math.pow(L, 2)));
+    };
+    if (!accel.__argnames__) Object.defineProperties(accel, {
+        __argnames__ : {value: ["theta", "omega", "L", "r", "m"]},
+        __module__ : {value: null}
+    });
+
+    "23";
+    async function ODE(theta0, omega0, duration, L, r, m, dt) {
+        var ρσ_ls, t, theta, omega, times, angles;
+        "24";
+        t = 0;
+        "25";
+        theta = theta0;
+        "26";
+        omega = omega0;
+        "27";
+        times = ρσ_list_decorate([ 0 ]);
+        "28";
+        angles = ρσ_list_decorate([ theta0 ]);
+        "29";
+        while (t["<"](duration)) {
+            "30";
+            (await rate(6e3));
+            "31";
+            theta = theta["+"](omega["*"](dt));
+            "32";
+            angles.append(theta);
+            "33";
+            omega = omega["+"]((await accel(theta, omega, L, r, m))["*"](dt));
+            "34";
+            t = t["+"](dt);
+            "35";
+            times.append(t);
+            "36";
+            g2.plot(t, theta);
+        }
+        "38";
+        return [times, angles];
+    };
+    if (!ODE.__argnames__) Object.defineProperties(ODE, {
+        __argnames__ : {value: ["theta0", "omega0", "duration", "L", "r", "m", "dt"]},
+        __module__ : {value: null}
+    });
+
+    "41";
+    theta0 = .3491;
+    "42";
+    omega0 = 0;
+    "43";
+    L = .1;
+    "44";
+    r = .01;
+    "45";
+    sim_time = 60["*"](30);
+    "46";
+    dt = .01;
+    "47";
+    density = 8e3;
+    "48";
+    m = 4["*"](pi)["/"](3)["*"](Math.pow(r, 3))["*"](density);
+    "50";
+    ρσ_unpack = (await ODE(theta0, omega0, sim_time, L, r, m, dt));
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+    times = ρσ_unpack[0];
+    angles = ρσ_unpack[1];
+    "53";
+    N = ρσ_list_decorate([ 16, 32, 37, 62, 103, 146 ]);
+    "54";
+    tmeas = ρσ_list_decorate([ 20.03, 40.08, 46.31, 77.58, 128.83, 182.57 ]);
+    "55";
+    Ameas = ρσ_list_decorate([ .332, .305, .297, .262, .218, .175 ]);
+    "62";
+    async function linreg_slope_se(x, y) {
+        var ρσ_ls, n, sx, sy, i, xbar, ybar, Sxx, Sxy, dx, dy, a, b, RSS, err, s2, se_a;
+        "63";
+        n = len(x);
+        "64";
+        sx = 0;
+        sy = 0;
+        i = 0;
+        "65";
+        while (i["<"](n)) {
+            "66";
+            sx=sx["+"](ρσ_getitem(x, i));
+            sy=sy["+"](ρσ_getitem(y, i));
+            "67";
+            i=i["+"](1);
+        }
+        "68";
+        xbar = sx["/"](n);
+        ybar = sy["/"](n);
+        "70";
+        Sxx = 0;
+        Sxy = 0;
+        i = 0;
+        "71";
+        while (i["<"](n)) {
+            "72";
+            dx = ρσ_getitem(x, i)["-"](1["*"](xbar));
+            "73";
+            dy = ρσ_getitem(y, i)["-"](1["*"](ybar));
+            "74";
+            Sxx=Sxx["+"](dx["*"](dx));
+            "75";
+            Sxy=Sxy["+"](dx["*"](dy));
+            "76";
+            i=i["+"](1);
+        }
+        "78";
+        a = Sxy["/"](Sxx);
+        "79";
+        b = ybar["-"](1["*"](a)["*"](xbar));
+        "81";
+        RSS = 0;
+        i = 0;
+        "82";
+        while (i["<"](n)) {
+            "83";
+            err = ρσ_getitem(y, i)["-"](1["*"](a["*"](ρσ_getitem(x, i))["+"](b)));
+            "84";
+            RSS=RSS["+"](err["*"](err));
+            "85";
+            i=i["+"](1);
+        }
+        "87";
+        s2 = RSS["/"](n["-"](1["*"](2)));
+        "88";
+        se_a = Math.pow((s2["/"](Sxx)), .5);
+        "89";
+        return [a, b, se_a];
+    };
+    if (!linreg_slope_se.__argnames__) Object.defineProperties(linreg_slope_se, {
+        __argnames__ : {value: ["x", "y"]},
+        __module__ : {value: null}
+    });
+
+    "92";
+    ρσ_unpack = (await linreg_slope_se(N, tmeas));
+ρσ_unpack = ρσ_unpack_asarray(3, ρσ_unpack);
+    aT = ρσ_unpack[0];
+    bT = ρσ_unpack[1];
+    seT = ρσ_unpack[2];
+    "93";
+    T = aT;
+    "94";
+    uT = seT;
+    "97";
+    lnA = ρσ_list_decorate([]);
+    "98";
+    i = 0;
+    "99";
+    while (i["<"](len(Ameas))) {
+        "100";
+        lnA.append(log(ρσ_getitem(Ameas, i)));
+        "101";
+        i=i["+"](1);
+    }
+    "102";
+    ρσ_unpack = (await linreg_slope_se(tmeas, lnA));
+ρσ_unpack = ρσ_unpack_asarray(3, ρσ_unpack);
+    m_lnA = ρσ_unpack[0];
+    b_lnA = ρσ_unpack[1];
+    se_m = ρσ_unpack[2];
+    "103";
+    tau = 1["-u"]()["*"](1)["/"](m_lnA);
+    "104";
+    u_tau = abs(se_m["/"](m_lnA["*"](m_lnA)));
+    "107";
+    Q = pi["*"](tau)["/"](T);
+    "108";
+    p_T = abs(uT["/"](T));
+    "109";
+    p_tau = abs(u_tau["/"](tau));
+    "110";
+    p_Q = p_T;
+    "111";
+    if (p_tau[">"](p_Q)) {
+        "112";
+        p_Q = p_tau;
+    }
+    "113";
+    uQ = p_Q["*"](abs(Q));
+    "116";
+    async function round_to_places(x, places) {
+        var ρσ_ls, scale, p;
+        "117";
+        if (places[">="](0)) {
+            "118";
+            scale = Math.pow(10, places);
+            "119";
+            if (x[">="](0)) {
+                "120";
+                return int(x["*"](scale)["+"](.5))["/"](scale);
+                "121";
+            } else {
+                "122";
+                return 1["-u"]()["*"](int(1["-u"]()["*"](x)["*"](scale)["+"](.5)))["/"](scale);
+                "123";
+            }
+        } else {
+            "124";
+            p = 1["-u"]()["*"](places);
+            "125";
+            scale = Math.pow(10, p);
+            "126";
+            if (x[">="](0)) {
+                "127";
+                return int(x["/"](scale)["+"](.5))["*"](scale);
+                "128";
+            } else {
+                "129";
+                return 1["-u"]()["*"](int(1["-u"]()["*"](x)["/"](scale)["+"](.5)))["*"](scale);
+            }
+        }
+    };
+    if (!round_to_places.__argnames__) Object.defineProperties(round_to_places, {
+        __argnames__ : {value: ["x", "places"]},
+        __module__ : {value: null}
+    });
+
+    "131";
+    async function round_uncert(val, unc) {
+        var ρσ_ls, y, k, m1, m1r, ur, places, vr;
+        "132";
+        if (unc["<="](0)) {
+            "133";
+            return [(await round_to_places(val, 3)), 0];
+        }
+        "136";
+        y = abs(unc);
+        k = 0;
+        "137";
+        while (y[">="](10)) {
+            "138";
+            y = y["/"](10);
+            k = k["+"](1);
+        }
+        "139";
+        while (y["<"](1)) {
+            "140";
+            y = y["*"](10);
+            k = k["-"](1["*"](1));
+        }
+        "142";
+        m1 = unc["/"](Math.pow(10, k));
+        "143";
+        m1r = int(m1["+"](.5));
+        "144";
+        if ((m1r === 10 || typeof m1r === "object" && ρσ_equals(m1r, 10))) {
+            "145";
+            m1r = 1;
+            "146";
+            k = k["+"](1);
+        }
+        "147";
+        ur = m1r["*"](Math.pow(10, k));
+        "149";
+        places = 1["-u"]()["*"](k);
+        "150";
+        vr = (await round_to_places(val, places));
+        "151";
+        ur = (await round_to_places(ur, places));
+        "152";
+        return [vr, ur];
+    };
+    if (!round_uncert.__argnames__) Object.defineProperties(round_uncert, {
+        __argnames__ : {value: ["val", "unc"]},
+        __module__ : {value: null}
+    });
+
+    "154";
+    ρσ_unpack = (await round_uncert(T, uT));
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+    T_r = ρσ_unpack[0];
+    uT_r = ρσ_unpack[1];
+    "155";
+    ρσ_unpack = (await round_uncert(tau, u_tau));
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+    tau_r = ρσ_unpack[0];
+    utau_r = ρσ_unpack[1];
+    "156";
+    ρσ_unpack = (await round_uncert(Q, uQ));
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+    Q_r = ρσ_unpack[0];
+    uQ_r = ρσ_unpack[1];
+    "158";
+    print("T =", T_r, "±", uT_r, "s");
+    "159";
+    print("tau =", tau_r, "±", utau_r, "s");
+    "160";
+    print("Q =", Q_r, "±", uQ_r);
+    "163";
+    g_best = ρσ_interpolate_kwargs.call(this, gcurve, [ρσ_desugar_kwargs({color: color.blue})]);
+    "164";
+    tt = 0;
+    "165";
+    while (tt["<="](sim_time)) {
+        "166";
+        g_best.plot(tt, exp(b_lnA["+"](m_lnA["*"](tt))));
+        "167";
+        tt=tt["+"](dt);
+    }
+};
+if (!__main__.__module__) Object.defineProperties(__main__, {
+    __module__ : {value: null}
+});
+
+;$(function(){ window.__context = { glowscript_container: $("#glowscript").removeAttr("id") }; __main__() })})()
+// END JAVASCRIPT
+
+//--><!]]></script>
+</div>
